@@ -2,7 +2,7 @@
 
 Version **1.2.0**. A free, standalone userscript for reviewing and listening to articles, selections and pasted text using browser/OS-provided speech. No API key, subscription, paid speech provider, runtime server or extension backend is configured by this script.
 
-[Install userscript](https://raw.githubusercontent.com/chirag127/read-aloud-userscript/main/read-aloud.user.js) · [Source / issues](https://github.com/chirag127/read-aloud-userscript) · [Catalog](https://userscripts.oriz.in)
+[Install userscript](https://raw.githubusercontent.com/chirag127/read-aloud-userscript/main/read-aloud.user.js) · [Source / issues](https://github.com/chirag127/read-aloud-userscript) · [Catalog](https://chirag127.github.io/userscripts/)
 
 ## Install and use
 
