@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en-US">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Read Aloud local fixture</title>
+<style>body{font:18px/1.6 system-ui;background:#f4f7fa;color:#18232d;margin:0;padding:24px}main{max-width:700px;margin:auto}nav,aside{padding:12px;background:#dbe5ee}button{font:inherit;padding:8px}article{background:white;padding:24px}#fixture-status{overflow-wrap:anywhere}footer{margin-top:24px}</style>
+<main>
+<h1>Local reader verification</h1>
+<p>This fixture uses mocked speech and blocks cloud requests. No audio or billed synthesis is performed.</p>
+<p id="fixture-status" role="status">Waiting for playback.</p>
+<button id="complete">Complete current speech chunk</button>
+<nav>Navigation noise: not part of the article.</nav>
+<article><header><h1>A walk beside the river</h1><p>By Ada Example</p></header>
+<p>The morning light touched the water. A quiet path followed the river downstream.</p>
+<div class="advertisement">Advertisement noise: buy something now.</div>
+<h2>Things to notice</h2><p>The reeds moved gently in the breeze. Birds called from the far bank.</p>
+<ul><li>Listen to the water.</li><li>Look for changing colors.</li></ul>
+<pre>console.log('optional code');</pre><figure><figcaption>Optional image caption.</figcaption></figure>
+<section id="comments">Comment noise: this must not be read.</section>
+</article>
+</main>
+<script>
+  const spoken = [];
+  const speech = new EventTarget();
+  Object.assign(speech, {
+    getVoices: () => [{ voiceURI: 'fixture', name: 'Fixture local voice', lang: 'en-US', localService: true }],
+    speak(u) { spoken.push(u); document.querySelector('#fixture-status').textContent = 'Mock speech: ' + u.text; },
+    cancel() {}, pause() {}, resume() {}
+  });
+  Object.defineProperty(window, 'speechSynthesis', { value: speech, configurable: true });
+  window.SpeechSynthesisUtterance = class { constructor(text) { this.text = text; } };
+  window.GM_getValue = (_key, fallback) => fallback;
+  window.GM_setValue = () => {};
+  window.fixtureMenus = new Map();
+  window.GM_registerMenuCommand = (label, callback) => window.fixtureMenus.set(label, callback);
+  const attach = Element.prototype.attachShadow;
+  Element.prototype.attachShadow = function (options) {
+    const root = attach.call(this, options);
+    if (this.id === 'read-aloud-reader') window.fixtureReader = root;
+    return root;
+  };
+  window.GM_xmlhttpRequest = () => { throw new Error('Fixture blocks all cloud requests.'); };
+  document.querySelector('#complete').onclick = () => spoken.at(-1)?.onend?.();
+</script>
+<script src="/read-aloud.user.js"></script>
+</html>
