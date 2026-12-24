@@ -106,6 +106,14 @@ test('invalid stored settings are clamped; only preferences persist by default',
   f.set('rate', '1.4'); assert.equal(f.stored['readAloud.preferences'].rate, 1.4);
   assert.ok(!JSON.stringify(f.stored).includes('First paragraph'));
 });
+test('sleep timer cannot stop a later playback generation', t => {
+  const f = boot(t); f.click('open'); f.set('sleepMinutes', '1'); f.click('article'); f.click('play');
+  const expiredTimer = f.timers.find(x => x.ms === 60000);
+  f.click('stop'); f.set('sleepMinutes', '0'); f.click('play');
+  expiredTimer.fn();
+  assert.equal(f.synth.active?.text, 'Actual heading');
+  assert.doesNotMatch(f.$('[role="status"]').textContent, /sleep/i);
+});
 test('speech errors stop rather than skipping silently', t => {
   const f = boot(t); f.click('open'); f.click('article'); f.click('play'); const u = f.spoken.at(-1); u.onerror({ error: 'synthesis-failed' });
   assert.match(f.$('[role="status"]').textContent, /synthesis-failed/); u.onend(); assert.equal(f.spoken.length, 1);

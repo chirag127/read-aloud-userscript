@@ -268,7 +268,8 @@
   function fail(message) { state = 'error'; cancelPlayback(); status(message); }
   function armSleep() {
     clearTimeout(sleepTimer);
-    if (prefs.sleepMinutes > 0) sleepTimer = setTimeout(() => stop('Sleep timer: stopped.'), prefs.sleepMinutes * 60000);
+    const token = generation;
+    if (prefs.sleepMinutes > 0) sleepTimer = setTimeout(() => { if (token === generation) stop('Sleep timer: stopped.'); }, prefs.sleepMinutes * 60000);
   }
   function armWatchdog(token) {
     clearTimeout(watchdog);

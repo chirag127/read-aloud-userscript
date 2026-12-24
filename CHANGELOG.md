@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Ignore an expired sleep callback from an earlier playback session, so it cannot stop newly started speech.
+
 ## 1.2.0 — 2026-12-05
 
 - Remove the floating launcher. Open only from the userscript manager menu or existing editable-safe shortcuts; never automatically.
